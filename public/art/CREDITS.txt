@@ -1,0 +1,17 @@
+Pixel arts utilisés, tous libres de droits. Le crédit n'est pas obligatoire, mais c'est la moindre des politesses.
+
+heroes/, ui/, scene/wall.png
+  Dungeon Crawl Stone Soup 32x32 tiles (licence CC0)
+  https://opengameart.org/content/dungeon-crawl-32x32-tiles
+
+bosses/, scene/castle.png
+  Gothicvania Patreon's Collection, par Luis Zuno @ansimuz (domaine public)
+  https://opengameart.org/content/gothicvania-patreons-collection
+
+scene/death.png, bosses/angel.png, bosses/burning-ghoul.png
+  Gothicvania Church Pack, par Luis Zuno @ansimuz (domaine public)
+  https://opengameart.org/content/gothicvania-church-pack
+
+bosses/skeleton.png, bosses/hell-gato.png
+  Gothicvania Cemetery Pack, par Luis Zuno @ansimuz (domaine public)
+  https://opengameart.org/content/gothicvania-cemetery-pack
