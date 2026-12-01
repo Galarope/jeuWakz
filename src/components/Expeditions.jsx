@@ -42,7 +42,8 @@ function ActiveExpedition({ entry, now, onClaim, onRecall }) {
   const expedition = findExpedition(entry.type);
   const remaining = (entry.endsAt - now) / 1000;
   const done = remaining <= 0;
-  const progress = Math.min(100, 100 - (remaining / expedition.duration) * 100);
+  // La durée dépend des talents au départ ; les anciennes équipes n'en ont pas d'enregistrée.
+  const progress = Math.min(100, 100 - (remaining / (entry.duration ?? expedition.duration)) * 100);
 
   return (
     <li className={done ? 'quest quest--done' : 'quest'}>
@@ -74,7 +75,8 @@ function ActiveExpedition({ entry, now, onClaim, onRecall }) {
 }
 
 export default function Expeditions(props) {
-  const { counts, expeditions, relics, now, dps, slots, onPrepare, onClaim, onRecall } = props;
+  const { counts, expeditions, relics, now, dps, slots, alerts, onPrepare, onClaim, onRecall } = props;
+  const { durationFactor } = props;
 
   if (slots === 0 && expeditions.length === 0) {
     return (
@@ -97,6 +99,21 @@ export default function Expeditions(props) {
         Reliques : <strong>{relics}</strong> / {BALANCE.relicMax} (+
         {relicPercent} % de dégâts)
       </p>
+
+      {alerts.supported && (
+        <div className="alerts">
+          <button
+            type="button"
+            className="btn"
+            aria-pressed={alerts.enabled}
+            disabled={alerts.blocked}
+            onClick={alerts.toggle}
+          >
+            Notifications : {alerts.enabled ? 'oui' : 'non'}
+          </button>
+          {alerts.blocked && <span>Bloquées dans les réglages du navigateur.</span>}
+        </div>
+      )}
 
       {expeditions.length > 0 && (
         <ul className="quests">
@@ -124,7 +141,7 @@ export default function Expeditions(props) {
               <h3>{expedition.name}</h3>
               <p className="mission__text">{expedition.description}</p>
               <p>
-                {formatDuration(expedition.duration)} · {expedition.teamSize} héros
+                {formatDuration(expedition.duration * durationFactor)} · {expedition.teamSize} héros
               </p>
               <Reward
                 gold={enough ? expeditionGold(expedition, team, counts, dps) : 0}

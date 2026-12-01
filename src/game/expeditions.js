@@ -1,4 +1,5 @@
 import { BALANCE } from './balance.js';
+import { CHARACTERS } from './characters.js';
 
 // goldSeconds : or rapporté, exprimé en secondes de production de la guilde au moment du départ.
 // Les courtes expéditions rapportent plus d'or à l'heure, les longues rapportent des reliques.
@@ -77,10 +78,17 @@ export function expeditionGold(expedition, team, counts, dps) {
 }
 
 export function isValidExpedition(entry) {
-  return Boolean(entry && findExpedition(entry.type) && Array.isArray(entry.team));
+  return Boolean(
+    entry &&
+      findExpedition(entry.type) &&
+      Array.isArray(entry.team) &&
+      entry.team.every((index) => CHARACTERS[index]) &&
+      Number.isFinite(entry.endsAt) &&
+      Number.isFinite(entry.gold),
+  );
 }
 
-export function sendExpedition(state, { expedition: type, team, now }, dps) {
+export function sendExpedition(state, { expedition: type, team, now }, dps, durationFactor = 1) {
   const expedition = findExpedition(type);
   const busy = busyHeroes(state.expeditions);
   const allowed =
@@ -96,7 +104,8 @@ export function sendExpedition(state, { expedition: type, team, now }, dps) {
     id: team[0],
     type,
     team,
-    endsAt: now + expedition.duration * 1000,
+    duration: expedition.duration * durationFactor,
+    endsAt: now + expedition.duration * durationFactor * 1000,
     // Fixé au départ : la récompense annoncée est celle qui sera versée.
     gold: expeditionGold(expedition, team, state.counts, dps),
   };

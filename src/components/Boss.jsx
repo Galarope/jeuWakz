@@ -1,12 +1,30 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BALANCE } from '../game/balance.js';
 import { bossForLevel } from '../game/bosses.js';
 import { createClickLimiter } from '../game/clickLimiter.js';
 import { formatNumber, isGuardian } from '../game/logic.js';
 
 const ART = `${import.meta.env.BASE_URL}art`;
+const HP_REFRESH = 300; // millisecondes
 
-export default function Boss({ level, hp, maxHp, clickDamage, onClick }) {
+/** Valeur relevée à intervalle fixe, pour qu'un chiffre qui change sans cesse reste lisible. */
+function useSampled(value, delay) {
+  const latest = useRef(value);
+  const [sampled, setSampled] = useState(value);
+
+  useEffect(() => {
+    latest.current = value;
+  }, [value]);
+
+  useEffect(() => {
+    const timer = setInterval(() => setSampled(latest.current), delay);
+    return () => clearInterval(timer);
+  }, [delay]);
+
+  return sampled;
+}
+
+export default function Boss({ level, hp, maxHp, clickDamage, onClick, weather }) {
   const hitRef = useRef(null);
   const nextId = useRef(0);
   const lastWarning = useRef(-Infinity);
@@ -17,6 +35,8 @@ export default function Boss({ level, hp, maxHp, clickDamage, onClick }) {
   if (level < startLevel) setStartLevel(level);
   const boss = bossForLevel(level);
   const ratio = Math.max(0, hp / maxHp);
+  // Seul le chiffre est ralenti : la barre suit les dégâts en direct.
+  const shownHp = useSampled(hp, HP_REFRESH);
 
   function addFloater(event, text, warning = false) {
     const box = event.currentTarget.getBoundingClientRect();
@@ -78,7 +98,7 @@ export default function Boss({ level, hp, maxHp, clickDamage, onClick }) {
       >
         <div className="hpbar__fill" style={{ width: `${ratio * 100}%` }} />
         <span>
-          {formatNumber(Math.ceil(hp)).replace('.00', '')} PV
+          {formatNumber(Math.ceil(shownHp)).replace('.00', '')} PV
         </span>
       </div>
 
@@ -100,6 +120,8 @@ export default function Boss({ level, hp, maxHp, clickDamage, onClick }) {
             />
           </span>
         </span>
+
+        {weather}
 
         {/* Explosion à chaque boss vaincu : la clé relance l'animation. */}
         {level > startLevel && <span key={level} className="burst" aria-hidden="true" />}

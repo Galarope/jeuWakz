@@ -21,12 +21,15 @@ const RULES = [
     items: [
       "Le jeu est fait pour durer : comptez une cinquantaine d'heures, réparties sur plusieurs jours.",
       'Jouez quelques instants ou des heures, puis revenez : votre partie est gardée dans ce navigateur.',
+      'Le bouton Sauvegarde exporte votre partie, pour la mettre à l’abri ou la reprendre sur un autre appareil.',
     ],
   },
   {
     title: 'Les héros',
     items: [
       'Ils frappent tout seuls, chaque seconde.',
+      'Recrutez-les par 1, 10, 100, au maximum de votre or ou jusqu’au prochain palier.',
+      'Touchez le portrait d’un héros recruté pour lire sa fiche.',
       `Un clic inflige ${BALANCE.clickBase} dégât, plus ${percent(BALANCE.clickShare)} de la force de vos héros.`,
       `La production d'un héros double à ${first}, ${second}, ${third}, ${fourth} et ${fifth} exemplaires, puis tous les 50.`,
     ],
@@ -46,6 +49,22 @@ const RULES = [
       `Une mission rapporte de l'or, avec un bonus si ses héros ont beaucoup d'exemplaires (jusqu'à +${percent(BALANCE.teamBonusMax)}).`,
       `Les longues missions rapportent aussi des reliques : chacune donne +${percent(BALANCE.relicBonus)} de dégâts permanents, ${BALANCE.relicMax} au maximum.`,
       `Une deuxième équipe s'ouvre à ${BALANCE.expeditionSlots[1]} héros, une troisième à ${BALANCE.expeditionSlots[2]}.`,
+    ],
+  },
+  {
+    title: 'Succès et bestiaire',
+    items: [
+      `Chaque succès donne +${percent(BALANCE.achievementBonus)} de dégâts permanents.`,
+      'Le bestiaire réunit les héros recrutés et les boss rencontrés.',
+    ],
+  },
+  {
+    title: 'Le prestige',
+    items: [
+      `Avec ${BALANCE.sealHeroes} héros différents, vous pouvez sceller le donjon : la descente recommence et vous recueillez des éclats d'âme.`,
+      "Plus la guilde compte de héros au moment du sceau, plus il y a d'éclats. Ils s'échangent contre des talents permanents.",
+      'Reliques, succès, bestiaire et statistiques sont conservés.',
+      'Les premiers sceaux ouvrent de nouveaux royaumes, avec leur décor et leur musique.',
     ],
   },
   {

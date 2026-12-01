@@ -1,11 +1,12 @@
 /** Bouton muet et curseur de volume. */
-export default function SoundControl({ volume, muted, onVolumeChange, onToggleMute }) {
+export default function SoundControl(props) {
+  const { label = 'Son', volume, muted, onVolumeChange, onToggleMute } = props;
   const shown = muted ? 0 : Math.round(volume * 100);
 
   return (
     <div className="btn sound">
       <button type="button" className="sound__toggle" onClick={onToggleMute} aria-pressed={!muted}>
-        Son : {shown === 0 ? 'non' : 'oui'}
+        {label} : {shown === 0 ? 'non' : 'oui'}
       </button>
       <input
         type="range"
@@ -14,7 +15,7 @@ export default function SoundControl({ volume, muted, onVolumeChange, onToggleMu
         step="5"
         value={shown}
         onChange={(event) => onVolumeChange(event.target.value / 100)}
-        aria-label="Volume"
+        aria-label={`Volume : ${label.toLowerCase()}`}
         aria-valuetext={`${shown} %`}
       />
       <output>{shown}%</output>

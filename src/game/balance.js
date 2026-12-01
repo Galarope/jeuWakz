@@ -26,6 +26,15 @@ export const BALANCE = {
   relicBonus: 0.005, // dégâts permanents en plus par relique
   relicMax: 100,
 
+  achievementBonus: 0.005, // dégâts permanents en plus par succès
+
+  // Prestige : éclats = (héros recrutés - shardOffset)² / shardDivisor
+  sealHeroes: 20, // héros recrutés nécessaires pour sceller le donjon
+  shardOffset: 15,
+  shardDivisor: 5,
+  purseGold: 1000, // talent « Bourse de départ » : or au niveau 1...
+  purseStep: 20, // ... multiplié par ce nombre à chaque niveau suivant
+
   // Expéditions
   expeditionSlots: [3, 12, 24], // héros recrutés nécessaires pour la 1re, 2e et 3e équipe
   teamBonusPerCopy: 0.01, // or en plus par exemplaire (moyenne de l'équipe)

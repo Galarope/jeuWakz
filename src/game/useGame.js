@@ -24,7 +24,7 @@ export function useGame() {
   // Sauvegarde après chaque achat, boss vaincu, expédition ou réinitialisation.
   useEffect(() => {
     saveGame(stateRef.current);
-  }, [state.counts, state.bossLevel, state.expeditions]);
+  }, [state.counts, state.bossLevel, state.expeditions, state.achievements, state.legacy]);
 
   // Et régulièrement, ou quand on quitte la page. L'heure enregistrée est celle du dernier
   // instant simulé : sauvegarder un onglet en veille ne fait donc rien perdre.
@@ -41,7 +41,10 @@ export function useGame() {
   }, []);
 
   const click = useCallback(() => dispatch({ type: 'click' }), []);
-  const buy = useCallback((index) => dispatch({ type: 'buy', index }), []);
+  const buy = useCallback((index, mode) => dispatch({ type: 'buy', index, mode }), []);
+  const load = useCallback((saved) => dispatch({ type: 'load', state: saved }), []);
+  const seal = useCallback(() => dispatch({ type: 'seal', now: Date.now() }), []);
+  const buyTalent = useCallback((id) => dispatch({ type: 'talent', id }), []);
   const reset = useCallback(() => dispatch({ type: 'reset', now: Date.now() }), []);
   const dismissReport = useCallback(() => dispatch({ type: 'dismissReport' }), []);
 
@@ -59,6 +62,9 @@ export function useGame() {
     state,
     click,
     buy,
+    load,
+    seal,
+    buyTalent,
     reset,
     dismissReport,
     sendExpedition,

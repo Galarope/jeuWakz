@@ -1,5 +1,5 @@
 // width/height : taille d'une image de la bande d'animation ; scale : agrandissement entier.
-const BOSSES = [
+export const BOSSES = [
   { name: 'Squelette Grinçant', sprite: 'skeleton', width: 44, height: 52, frames: 8, scale: 5 },
   { name: 'Crâne Ardent', sprite: 'fire-skull', width: 96, height: 112, frames: 8, scale: 2 },
   { name: 'Molosse des Cendres', sprite: 'hell-hound', width: 64, height: 32, frames: 6, scale: 4 },

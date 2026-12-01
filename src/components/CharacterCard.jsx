@@ -4,8 +4,8 @@ import { formatNumber } from '../game/logic.js';
 const ART = `${import.meta.env.BASE_URL}art`;
 
 function CharacterCard(props) {
-  const { index, character, count, price, production, gain, milestone } = props;
-  const { affordable, progress, away, onBuy } = props;
+  const { index, character, count, quantity, price, production, gain, milestone } = props;
+  const { affordable, progress, away, onBuy, onOpen } = props;
   const classes = ['card', affordable && 'card--ready', count > 0 && 'card--owned']
     .filter(Boolean)
     .join(' ');
@@ -17,6 +17,16 @@ function CharacterCard(props) {
         {count > 0 && <span className="card__count">×{count}</span>}
         {away && <span className="card__away">En expédition</span>}
         <img src={`${ART}/heroes/${character.sprite}.png`} alt="" width="96" height="96" />
+        {/* La fiche n'existe que pour les héros recrutés. */}
+        {count > 0 && (
+          <button
+            type="button"
+            className="card__sheet"
+            onClick={() => onOpen(index)}
+            aria-label={`Fiche de ${character.name}`}
+            title="Voir la fiche"
+          />
+        )}
       </div>
 
       <h3 className="card__name">{character.name}</h3>
@@ -31,7 +41,7 @@ function CharacterCard(props) {
           <dd>{formatNumber(production)}</dd>
         </div>
         <div>
-          <dt>prochain achat</dt>
+          <dt>{quantity > 1 ? `achat ×${quantity}` : 'prochain achat'}</dt>
           <dd>+{formatNumber(gain)}</dd>
         </div>
       </dl>
@@ -42,7 +52,7 @@ function CharacterCard(props) {
         disabled={!affordable}
         onClick={() => onBuy(index)}
         style={{ '--progress': `${progress}%` }}
-        aria-label={`Recruter ${character.name} pour ${formatNumber(price)} pièces d'or`}
+        aria-label={`Recruter ${quantity} × ${character.name} pour ${formatNumber(price)} pièces d'or`}
       >
         <img src={`${ART}/ui/gold.png`} alt="" width="24" height="24" />
         {formatNumber(price).replace('.00', '')}

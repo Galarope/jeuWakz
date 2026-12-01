@@ -12,7 +12,8 @@ import Modal from './Modal.jsx';
 
 const ART = `${import.meta.env.BASE_URL}art`;
 
-export default function TeamPicker({ expeditionId, counts, expeditions, dps, onSend, onClose }) {
+export default function TeamPicker(props) {
+  const { expeditionId, counts, expeditions, dps, durationFactor, onSend, onClose } = props;
   const expedition = findExpedition(expeditionId);
   // La meilleure équipe est proposée d'office : il suffit de valider.
   const [team, setTeam] = useState(() => bestTeam(expedition.teamSize, counts, expeditions));
@@ -41,7 +42,7 @@ export default function TeamPicker({ expeditionId, counts, expeditions, dps, onS
             disabled={!complete}
             onClick={() => onSend(expedition.id, team)}
           >
-            Partir ({formatDuration(expedition.duration)})
+            Partir ({formatDuration(expedition.duration * durationFactor)})
           </button>
         </>
       }
